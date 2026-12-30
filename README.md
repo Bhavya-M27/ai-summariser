@@ -1,61 +1,49 @@
 # AI Text Summariser
 
-A small Python command-line app that summarises your text in 3 bullet points using the Google Gemini API.
+This is my first Generative AI project. I built a small Python command-line app that summarises any text in 3 short bullet points using the Google Gemini API.
 
-## Setup
-1. Install Python (3.10 or newer) and Git.
-2. Put these files in one folder.
-3. Open a terminal in that folder:
+## How to Run
+These steps are for Windows. You need [Python](https://www.python.org/downloads/) 3.10 or newer (tick "Add Python to PATH"), [Git](https://git-scm.com/downloads) and your own [Gemini API key](https://aistudio.google.com).
 
-```bash
+**1. Clone the repository**
+```
+git clone https://github.com/Bhavya-M27/ai-summariser.git
+cd ai-summariser
+```
+
+**2. Create and activate a virtual environment**
+```
 python -m venv .venv
-# Windows (PowerShell):
 .venv\Scripts\Activate.ps1
-# Mac/Linux:
-source .venv/bin/activate
+```
+If PowerShell blocks the script, run `Set-ExecutionPolicy -Scope Process RemoteSigned` and activate again.
 
-pip install -r requirements.txt
+On Mac or Linux, use `python3 -m venv .venv` and `source .venv/bin/activate`.
+
+**3. Install the libraries**
+```
+python -m pip install -r requirements.txt
 ```
 
-4. Create a free API key in [Google AI Studio](https://aistudio.google.com).
-5. Create a file named `.env` containing:
+**4. Add your API key**
 
+Create a file named `.env` in the project folder:
 ```
-GEMINI_API_KEY=paste_your_key_here
+GEMINI_API_KEY=your_key_here
 ```
+Never share or upload this file.
 
-## Run
-```bash
+**5. Run the app**
+```
 python summariser.py
 ```
-Paste text, type `END` on a new line, and press Enter.
+Paste your text, type `END` on a new line and press Enter.
 
-## How it works
-- **API:** a way for one program to ask another for something. This app sends text over the internet to Gemini and gets a reply.
-- **API key:** a secret password that identifies you. Never share it or commit it.
-- **Prompt:** the instruction plus your text.
-- **Response:** the model's answer (`response.text`).
-- **Error handling:** `try/except` shows a message instead of crashing.
+## Common errors
 
-## Push to GitHub
-Create an empty repository on GitHub (no README), then run:
-
-```bash
-git init
-git add .
-git status        # check that .env is NOT listed
-git commit -m "Add AI text summariser"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/ai-summariser.git
-git push -u origin main
-```
-
-## Troubleshooting
-| Problem | Fix |
+| Error | What to do |
 |---|---|
-| Error 400 or 403 | Check the key in `.env` |
-| Error 404 | The model name changed; set `GEMINI_MODEL` in `.env` |
-| Error 429 | Free limit reached; wait and retry |
-| `ModuleNotFoundError` | Activate `.venv`, then install requirements |
-
-Free-tier text may be used by Google to improve its products, so don't paste private or company data.
+| `No module named 'dotenv'` | Activate `.venv` and repeat step 3 |
+| `No API key found` | Check that the file is named `.env`, not `.env.txt` |
+| 403 free tier not available | Try a key from a new project in AI Studio |
+| 429 | You have hit a usage limit, so wait and retry |
