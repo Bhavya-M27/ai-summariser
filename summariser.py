@@ -1,4 +1,3 @@
-"""AI Text Summariser: paste text, get a short summary."""
 import os
 import sys
 
