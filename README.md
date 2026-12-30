@@ -4,7 +4,7 @@ A small Python command-line app that summarises your text in 3 bullet points usi
 
 ## Setup
 1. Install Python (3.10 or newer) and Git.
-2. Put these files in one folder and rename `gitignore.txt` to `.gitignore`.
+2. Put these files in one folder.
 3. Open a terminal in that folder:
 
 ```bash
